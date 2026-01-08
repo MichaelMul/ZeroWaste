@@ -27,11 +27,9 @@ function showTab(tabName) {
     if (tabElement) {
         tabElement.classList.add("active");
     }
-    // Add active class to the button for this tab
-    const tabButton = document.querySelector(`[onclick*="${tabName}"]`);
-    if (tabButton) {
-        tabButton.classList.add("active");
-    }
+    // Add active class to clicked button
+    const target = event?.target;
+    target?.closest(".tab-btn")?.classList.add("active");
     // Reload data based on tab
     if (tabName === "inventory") {
         loadIngredients();
@@ -409,12 +407,12 @@ window.showTab = showTab;
 window.addIngredient = addIngredient;
 window.deleteIngredient = deleteIngredient;
 window.selectType = selectType;
+window.showTab = showTab;
+window.addIngredient = addIngredient;
 window.toggleIngredient = toggleIngredient;
 window.generateRecipe = generateRecipe;
 window.filterRecipes = filterRecipes;
 window.showRecipeDetail = showRecipeDetail;
 window.closeModal = closeModal;
 window.deleteRecipe = deleteRecipe;
-window.showTab = showTab;
-window.addIngredient = addIngredient;
 //# sourceMappingURL=app.js.map

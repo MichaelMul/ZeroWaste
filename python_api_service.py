@@ -86,15 +86,47 @@ def generate_recipe_from_ingredients(ingredients_list, preferences=None):
         # Encode ingredients
         ingredient_vector = ingredient_encoder.transform([ingredients_list])
         
-        # Generate recipe sequence
+        # Generate recipe sequence with temperature for diversity
         predicted_sequence = model.predict(ingredient_vector, verbose=0)
         
-        # Decode sequence to text
-        predicted_indices = np.argmax(predicted_sequence[0], axis=-1)
+        # Use temperature sampling to reduce repetition
+        temperature = 0.7  # Higher = more diverse, lower = more repetitive
+        scaled_preds = predicted_sequence[0] / temperature
         
-        # Convert indices to words
-        index_to_word = {v: k for k, v in tokenizer.word_index.items()}
-        generated_words = [index_to_word.get(idx, '') for idx in predicted_indices if idx > 0]
+        # Sample with top-k to avoid low-probability tokens
+        def top_k_sample(logits, k=10):
+            """Sample from top-k logits."""
+            top_k_indices = np.argsort(logits)[-k:]
+            top_k_logits = logits[top_k_indices]
+            
+            # Softmax
+            exp_logits = np.exp(top_k_logits - np.max(top_k_logits))
+            probs = exp_logits / np.sum(exp_logits)
+            
+            # Sample
+            sampled_idx = np.random.choice(top_k_indices, p=probs)
+            return sampled_idx
+        
+        # Decode sequence with better sampling
+        generated_words = []
+        seen_words = {}
+        max_repetitions = 2  # Prevent repeating same word more than 2x
+        
+        for logits in scaled_preds:
+            # Use argmax for quality, but add some randomness
+            if np.random.random() < 0.3:
+                idx = top_k_sample(logits, k=5)
+            else:
+                idx = np.argmax(logits)
+            
+            if idx > 0:
+                index_to_word = {v: k for k, v in tokenizer.word_index.items()}
+                word = index_to_word.get(idx, '')
+                
+                # Limit repetition
+                seen_words[word] = seen_words.get(word, 0) + 1
+                if seen_words[word] <= max_repetitions:
+                    generated_words.append(word)
         
         # Join words into text
         recipe_text = ' '.join(generated_words).strip()
