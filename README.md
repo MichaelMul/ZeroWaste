@@ -1,229 +1,170 @@
-# 🍳 AI Recipe Generator
+# AI Recipe Generator
 
-A beautiful web-based application that uses AI to create delicious recipes for food and drinks based on your available ingredients. Features a stunning liquid glass (glassmorphism) UI inspired by modern iOS design.
+A web app that generates food recipes from ingredients using a custom-trained TensorFlow model on 2M+ recipes from RecipeNLG. Built with Spring Boot backend, TypeScript frontend, and Flask API for model inference.
 
-![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.1-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-blue)
+## Tech Stack
 
-## ✨ Features
+- **Backend:** Spring Boot 3.2, Java 17+
+- **Frontend:** TypeScript, vanilla JS, glassmorphism UI
+- **AI/ML:** Python 3.11, TensorFlow 2.15, Flask
+- **Database:** H2 (in-memory)
+- **Dataset:** RecipeNLG (2.2M recipes)
 
-- 🎨 **Glassmorphism UI** - Modern, elegant liquid glass design
-- 🤖 **AI-Powered** - Generate recipes using OpenAI's GPT
-- 📦 **Ingredient Inventory** - Manage your available ingredients
-- 🍽️ **Food & Drinks** - Create both food dishes and beverages
-- 💾 **Recipe Storage** - Save and view your generated recipes
-- 📱 **Responsive Design** - Works seamlessly on all devices
+## Features
 
-## 🚀 Getting Started
+- Ingredient inventory management
+- Food-only recipe generation (trained on real recipes)
+- Custom AI model (TensorFlow LSTM)
+- Optional dietary preferences
+- Recipe history with delete
+- Responsive glass UI
 
-### Prerequisites
+## Prerequisites
 
-- Java 17 or higher
-- Maven 3.6+ (or use included Maven wrapper)
-- OpenAI API Key (for AI recipe generation)
+- Java 17+ (set `JAVA_HOME`)
+- Maven 3.6+
+- Node.js & npm
+- Python 3.11 (for model training/API)
+- ~3 GB disk space (for RecipeNLG dataset)
 
-### Installation
+## Quick Start
 
-1. **Clone the repository**
-
-   ```bash
-   cd recipe
-   ```
-
-2. **Configure OpenAI API Key**
-
-   Open `src/main/resources/application.properties` and update:
-
-   ```properties
-   ai.api.key=your-actual-openai-api-key-here
-   ```
-
-3. **Build the project**
-
-   ```bash
-   ./mvnw clean package
-   ```
-
-   Or on Windows:
-
-   ```bash
-   mvnw.cmd clean package
-   ```
-
-4. **Run the application**
-
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-
-5. **Access the application**
-
-   Open your browser and navigate to:
-
-   ```
-   http://localhost:8080
-   ```
-
-## 📖 Usage
-
-### Managing Ingredients
-
-1. Navigate to the **Inventory** tab
-2. Add ingredients with their quantities and units
-3. Categorize ingredients for better organization
-4. Delete ingredients you no longer have
-
-### Generating Recipes
-
-1. Go to the **Generate Recipe** tab
-2. Choose between **Food** or **Drink**
-3. Select ingredients from your inventory
-4. Optionally add dietary preferences (e.g., vegetarian, gluten-free)
-5. Click **Generate Recipe** and let AI create your recipe!
-
-### Viewing Saved Recipes
-
-1. Visit the **My Recipes** tab
-2. Filter by All, Food, or Drinks
-3. Click on any recipe card to view full details
-4. Delete recipes you no longer need
-
-## 🏗️ Project Structure
-
-```
-recipe/
-├── src/
-│   ├── main/
-│   │   ├── java/com/recipe/
-│   │   │   ├── controller/       # REST controllers
-│   │   │   ├── service/          # Business logic
-│   │   │   ├── model/            # Entity models
-│   │   │   ├── repository/       # Data access
-│   │   │   └── dto/              # Data transfer objects
-│   │   └── resources/
-│   │       ├── static/           # CSS, JS files
-│   │       │   ├── css/
-│   │       │   └── js/
-│   │       ├── templates/        # HTML templates
-│   │       └── application.properties
-│   └── test/                     # Test files
-├── pom.xml                       # Maven configuration
-└── README.md
-```
-
-## 🔧 Configuration
-
-### Database
-
-The application uses an in-memory H2 database by default. You can access the H2 console at:
-
-```
-http://localhost:8080/h2-console
-```
-
-Credentials:
-
-- JDBC URL: `jdbc:h2:mem:recipedb`
-- Username: `sa`
-- Password: (leave empty)
-
-### AI API
-
-To use AI recipe generation, you need an OpenAI API key:
-
-1. Sign up at [OpenAI](https://platform.openai.com/)
-2. Generate an API key
-3. Update `application.properties`:
-   ```properties
-   ai.api.key=sk-your-api-key-here
-   ai.api.url=https://api.openai.com/v1/chat/completions
-   ai.api.model=gpt-3.5-turbo
-   ```
-
-**Note:** Without a valid API key, the app will use a simple fallback recipe generator.
-
-## 🛠️ Technologies Used
-
-### Backend
-
-- **Spring Boot 3.2.1** - Application framework
-- **Spring Data JPA** - Data persistence
-- **H2 Database** - In-memory database
-- **Lombok** - Reduce boilerplate code
-- **WebFlux** - HTTP client for API calls
-
-### Frontend
-
-- **HTML5** - Structure
-- **CSS3** - Glassmorphism styling
-- **JavaScript (Vanilla)** - Interactivity
-- **Thymeleaf** - Template engine
-
-## 🎨 Design Features
-
-The UI implements **Glassmorphism** with:
-
-- Semi-transparent frosted glass effects
-- Backdrop blur filters
-- Subtle shadows and borders
-- Smooth animations and transitions
-- Gradient backgrounds
-- Floating glass orbs
-
-## 🔌 API Endpoints
-
-### Ingredients
-
-- `GET /api/ingredients` - Get all ingredients
-- `POST /api/ingredients` - Add new ingredient
-- `GET /api/ingredients/{id}` - Get ingredient by ID
-- `PUT /api/ingredients/{id}` - Update ingredient
-- `DELETE /api/ingredients/{id}` - Delete ingredient
-
-### Recipes
-
-- `POST /api/recipes/generate` - Generate new recipe with AI
-- `GET /api/recipes` - Get all recipes
-- `GET /api/recipes/{id}` - Get recipe by ID
-- `GET /api/recipes/type/{type}` - Filter recipes by type
-- `DELETE /api/recipes/{id}` - Delete recipe
-
-## 🧪 Development
-
-### Running in Development Mode
-
-The project includes Spring Boot DevTools for hot reloading:
+### 1. Clone and Install
 
 ```bash
+git clone https://github.com/MichaelMul/ZeroWaste.git
+cd ZeroWaste
+```
+
+### 2. Set JAVA_HOME (Windows)
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-25"  # adjust path
+```
+
+### 3. Build Frontend (TypeScript)
+
+```bash
+npm install
+npm run build
+```
+
+### 4. Run Spring Boot Backend
+
+```bash
+# Windows
+mvnw.cmd spring-boot:run
+
+# Linux/macOS
 ./mvnw spring-boot:run
 ```
 
-### Building for Production
+Open http://localhost:8080
 
+### 5. Optional: Train Custom Model
+
+**Download RecipeNLG dataset:**
 ```bash
-./mvnw clean package
-java -jar target/ai-recipe-generator-1.0.0.jar
+py -3.11 -m venv .venv
+.venv\Scripts\activate  # Windows: .venv\Scripts\activate
+pip install kaggle
+py -3 download_dataset.py
 ```
 
-## 🤝 Contributing
+**Train model (Jupyter):**
+```bash
+pip install -r requirements.txt
+jupyter notebook recipe_model_training.ipynb
+```
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Run all cells (takes 10-30 min for 10k recipes). Model saves to `models/recipe_generator_model.h5`.
 
-## 📝 License
+**Start Python API:**
+```bash
+python python_api_service.py  # runs on port 5001
+```
 
-This project is licensed under the MIT License.
+**Point Spring Boot to Python API** (in `application.properties`):
+```properties
+ai.python.api.url=http://localhost:5001/api/generate-recipe
+```
 
-## 🙏 Acknowledgments
+Restart Spring Boot. Recipes will now use your trained model!
 
-- OpenAI for the GPT API
-- Spring Boot team for the excellent framework
-- iOS design team for glassmorphism inspiration
+## Configuration
 
-## 📧 Contact
+### Database (H2 Console)
 
-For questions or feedback, please open an issue in the repository.
+- URL: http://localhost:8080/h2-console
+- JDBC URL: `jdbc:h2:mem:recipedb`
+- User: `sa`
+- Password: (blank)
 
----
+### AI Fallback (OpenAI)
 
-**Enjoy creating delicious recipes with AI! 🎉**
+If you skip model training, set an OpenAI key in `application.properties`:
+```properties
+ai.api.key=sk-your-openai-key
+```
+
+Without any key, the app returns a simple built-in recipe.
+
+## Project Structure
+
+```
+├── src/main/
+│   ├── java/com/recipe/          # Spring Boot backend
+│   ├── resources/
+│   │   ├── static/               # CSS, compiled JS
+│   │   ├── templates/            # Thymeleaf HTML
+│   │   └── application.properties
+│   └── typescript/               # TS source files
+├── models/                        # Trained TF models (gitignored)
+├── data/                          # RecipeNLG dataset (gitignored)
+├── python_api_service.py          # Flask inference API
+├── recipe_model_training.ipynb    # Training notebook
+├── download_dataset.py            # Kaggle download script
+└── requirements.txt               # Python deps
+```
+
+## API Endpoints
+
+### Ingredients
+- `GET /api/ingredients` - List all
+- `POST /api/ingredients` - Add ingredient
+- `PUT /api/ingredients/{id}` - Update
+- `DELETE /api/ingredients/{id}` - Delete
+
+### Recipes
+- `POST /api/recipes/generate` - Generate new recipe
+- `GET /api/recipes` - List all
+- `GET /api/recipes/{id}` - Get by ID
+- `GET /api/recipes/type/{type}` - Filter by type
+- `DELETE /api/recipes/{id}` - Delete
+
+## Development
+
+**Watch TypeScript changes:**
+```bash
+npm run watch
+```
+
+**Hot reload:** Spring Boot DevTools included (auto-restart on Java changes).
+
+## Troubleshooting
+
+**"JAVA_HOME not found":** Set `JAVA_HOME` to your JDK path (not `javapath`).
+
+**"showTab is not defined":** Clear browser cache and refresh.
+
+**Empty recipe instructions:** Retrain model with RecipeNLG (current model was trained on 4 samples).
+
+**Python API connection refused:** Ensure Flask is running on port 5001 and `ai.python.api.url` is set.
+
+## License
+
+MIT
+
+## License
+
+MIT

@@ -1,0 +1,25 @@
+# Add data and model directories to .gitignore
+data/
+models/
+*.pkl
+*.h5
+*.ipynb_checkpoints/
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+
+# Node
+node_modules/
+*.log
+
+# TypeScript
+*.tsbuildinfo
+
+# Model files
+*.weights.h5
+*.model

@@ -42,3 +42,24 @@ build/
 ### Environment ###
 .env
 *.log
+
+### Python ###
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.ipynb_checkpoints/
+
+### ML Models & Data ###
+models/
+data/
+*.h5
+*.pkl
+*.keras
+*.csv
+
+### Node ###
+node_modules/
+package-lock.json

@@ -69,14 +69,10 @@
                 <div class="glass-card">
                     <h2>Generate Recipe</h2>
                     
-                    <div class="recipe-type-selector">
+                    <div class="recipe-type-selector" style="display: none;">
                         <button class="type-btn active" data-type="FOOD" onclick="selectType('FOOD')">
                             <span class="type-icon">🍽️</span>
                             Food
-                        </button>
-                        <button class="type-btn" data-type="DRINK" onclick="selectType('DRINK')">
-                            <span class="type-icon">🍹</span>
-                            Drink
                         </button>
                     </div>
 
@@ -113,10 +109,9 @@
                 <div class="glass-card">
                     <h2>My Recipes</h2>
                     
-                    <div class="filter-buttons">
+                    <div class="filter-buttons" style="display: none;">
                         <button class="filter-btn active" onclick="filterRecipes('ALL')">All</button>
                         <button class="filter-btn" onclick="filterRecipes('FOOD')">Food</button>
-                        <button class="filter-btn" onclick="filterRecipes('DRINK')">Drinks</button>
                     </div>
 
                     <div id="recipes-list" class="recipes-grid">

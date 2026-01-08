@@ -23,7 +23,10 @@ public class RecipeService {
     @Autowired
     private RecipeRepository recipeRepository;
     
-    @Value("${ai.api.key}")
+    @Value("${ai.python.api.url:}")
+    private String pythonApiUrl;
+    
+    @Value("${ai.api.key:}")
     private String apiKey;
     
     @Value("${ai.api.url}")
@@ -42,31 +45,33 @@ public class RecipeService {
     
     public RecipeResponse generateRecipe(RecipeRequest request) {
         try {
-            // Create prompt for AI
+            // Try Python API first if configured
+            if (pythonApiUrl != null && !pythonApiUrl.isEmpty()) {
+                try {
+                    Recipe recipe = callPythonApi(request);
+                    Recipe savedRecipe = recipeRepository.save(recipe);
+                    return convertToResponse(savedRecipe);
+                } catch (Exception pythonEx) {
+                    System.out.println("Python API failed, trying OpenAI: " + pythonEx.getMessage());
+                }
+            }
+            
+            // Fallback to OpenAI
             String prompt = createPrompt(request);
-            
-            // Call AI API
             String aiResponse = callAiApi(prompt);
-            
-            // Parse AI response and create recipe
             Recipe recipe = parseAiResponse(aiResponse, request.getType());
-            
-            // Save to database
             Recipe savedRecipe = recipeRepository.save(recipe);
-            
             return convertToResponse(savedRecipe);
         } catch (Exception e) {
-            // Fallback: Generate a simple recipe without AI
             return generateFallbackRecipe(request);
         }
     }
     
     private String createPrompt(RecipeRequest request) {
         String ingredientsList = String.join(", ", request.getIngredients());
-        String type = request.getType().equalsIgnoreCase("FOOD") ? "food dish" : "drink";
         
         StringBuilder prompt = new StringBuilder();
-        prompt.append("Create a delicious ").append(type).append(" recipe using these ingredients: ")
+        prompt.append("Create a delicious food recipe using these ingredients: ")
               .append(ingredientsList).append(". ");
         
         if (request.getPreferences() != null && !request.getPreferences().isEmpty()) {
@@ -84,8 +89,36 @@ public class RecipeService {
         return prompt.toString();
     }
     
+    private Recipe callPythonApi(RecipeRequest request) throws Exception {
+        Map<String, Object> requestBody = new HashMap<>();
+        requestBody.put("ingredients", request.getIngredients());
+        if (request.getPreferences() != null && !request.getPreferences().isEmpty()) {
+            requestBody.put("preferences", request.getPreferences());
+        }
+        
+        String response = webClient.post()
+            .uri(pythonApiUrl)
+            .header("Content-Type", "application/json")
+            .bodyValue(requestBody)
+            .retrieve()
+            .bodyToMono(String.class)
+            .block();
+        
+        JsonNode jsonNode = objectMapper.readTree(response);
+        Recipe recipe = new Recipe();
+        recipe.setName(jsonNode.get("name").asText());
+        recipe.setType(request.getType());
+        recipe.setIngredients(jsonNode.get("ingredients").asText());
+        recipe.setInstructions(jsonNode.get("instructions").asText());
+        recipe.setPreparationTime(jsonNode.get("preparationTime").asText());
+        recipe.setServingSize(jsonNode.get("servingSize").asText());
+        recipe.setDifficulty(jsonNode.get("difficulty").asText());
+        
+        return recipe;
+    }
+    
     private String callAiApi(String prompt) throws Exception {
-        if (apiKey == null || apiKey.equals("your-openai-api-key-here")) {
+        if (apiKey == null || apiKey.isEmpty() || apiKey.equals("your-openai-api-key-here")) {
             throw new Exception("API key not configured");
         }
         
