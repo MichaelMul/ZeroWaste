@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recipe Generator</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="background">
+        <div class="glass-orb orb-1"></div>
+        <div class="glass-orb orb-2"></div>
+        <div class="glass-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="glass-card header">
+            <h1 class="title">🍳 AI Recipe Generator</h1>
+            <p class="subtitle">Create delicious recipes with AI</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Navigation Tabs -->
+            <div class="glass-card tabs-container">
+                <button class="tab-btn active" onclick="showTab('inventory')">
+                    <span class="tab-icon">📦</span>
+                    Inventory
+                </button>
+                <button class="tab-btn" onclick="showTab('generate')">
+                    <span class="tab-icon">✨</span>
+                    Generate Recipe
+                </button>
+                <button class="tab-btn" onclick="showTab('recipes')">
+                    <span class="tab-icon">📖</span>
+                    My Recipes
+                </button>
+            </div>
+
+            <!-- Inventory Tab -->
+            <div id="inventory-tab" class="tab-content active">
+                <div class="glass-card">
+                    <h2>Ingredient Inventory</h2>
+                    
+                    <div class="add-ingredient-form">
+                        <input type="text" id="ingredient-name" placeholder="Ingredient name" class="glass-input">
+                        <input type="text" id="ingredient-quantity" placeholder="Quantity" class="glass-input">
+                        <input type="text" id="ingredient-unit" placeholder="Unit" class="glass-input">
+                        <select id="ingredient-category" class="glass-input">
+                            <option value="">Select category</option>
+                            <option value="vegetable">Vegetable</option>
+                            <option value="fruit">Fruit</option>
+                            <option value="meat">Meat</option>
+                            <option value="dairy">Dairy</option>
+                            <option value="grain">Grain</option>
+                            <option value="spice">Spice</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <button onclick="addIngredient()" class="glass-btn primary">Add Ingredient</button>
+                    </div>
+
+                    <div class="ingredients-list" id="ingredients-list">
+                        <!-- Ingredients will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Recipe Tab -->
+            <div id="generate-tab" class="tab-content">
+                <div class="glass-card">
+                    <h2>Generate Recipe</h2>
+                    
+                    <div class="recipe-type-selector">
+                        <button class="type-btn active" data-type="FOOD" onclick="selectType('FOOD')">
+                            <span class="type-icon">🍽️</span>
+                            Food
+                        </button>
+                        <button class="type-btn" data-type="DRINK" onclick="selectType('DRINK')">
+                            <span class="type-icon">🍹</span>
+                            Drink
+                        </button>
+                    </div>
+
+                    <div class="selected-ingredients-container">
+                        <h3>Select Ingredients</h3>
+                        <div id="available-ingredients" class="ingredient-chips">
+                            <!-- Available ingredients will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="preferences-container">
+                        <h3>Preferences (Optional)</h3>
+                        <textarea id="recipe-preferences" class="glass-input" rows="3" 
+                                  placeholder="e.g., vegetarian, gluten-free, spicy, etc."></textarea>
+                    </div>
+
+                    <button onclick="generateRecipe()" class="glass-btn primary large">
+                        ✨ Generate Recipe
+                    </button>
+
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Creating your recipe...</p>
+                    </div>
+
+                    <div id="generated-recipe" class="generated-recipe" style="display: none;">
+                        <!-- Generated recipe will appear here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Recipes Tab -->
+            <div id="recipes-tab" class="tab-content">
+                <div class="glass-card">
+                    <h2>My Recipes</h2>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterRecipes('ALL')">All</button>
+                        <button class="filter-btn" onclick="filterRecipes('FOOD')">Food</button>
+                        <button class="filter-btn" onclick="filterRecipes('DRINK')">Drinks</button>
+                    </div>
+
+                    <div id="recipes-list" class="recipes-grid">
+                        <!-- Recipes will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal" onclick="closeModal(event)">
+        <div class="glass-card modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="recipe-detail">
+                <!-- Recipe details will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
